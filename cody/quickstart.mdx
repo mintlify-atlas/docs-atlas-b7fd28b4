@@ -1,0 +1,212 @@
+---
+title: 'Cody quickstart'
+description: 'Get up and running with Cody in VS Code. Install the extension, connect to Sourcegraph, and use chat, autocomplete, and prompts in your first session.'
+---
+
+This guide walks you through installing Cody for VS Code, connecting to your Sourcegraph account, and using Cody's core features for the first time.
+
+<Info>
+  Cody is available in multiple editors. This guide uses the VS Code extension, which is recommended for new users. See [Clients](/cody/clients) for installation guides for JetBrains, Visual Studio, and other platforms.
+</Info>
+
+## Prerequisites
+
+- [VS Code](https://code.visualstudio.com/) installed (latest stable version)
+- A Sourcegraph Enterprise account with Cody enabled
+- A project open in VS Code
+
+## Install and connect Cody
+
+<Steps>
+  <Step title="Install the Cody extension">
+    Open VS Code and press `Cmd+Shift+X` (macOS) or `Ctrl+Shift+X` (Windows/Linux) to open the **Extensions** panel.
+
+    Search for **Cody AI** and click **Install**.
+
+    Alternatively, install it directly from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=sourcegraph.cody-ai).
+
+    After installation, VS Code may prompt you to reload the window to activate the extension.
+  </Step>
+
+  <Step title="Sign in to your Sourcegraph instance">
+    Click the **Cody** icon in the Activity Bar on the left side of VS Code.
+
+    Click **Sign In to Your Enterprise Instance** and enter the URL of your Sourcegraph Enterprise instance. If you are unsure of the URL, contact your administrator.
+
+    A browser window will open asking you to authorize VS Code to connect to Sourcegraph. Click **Authorize**.
+  </Step>
+
+  <Step title="Generate an access token">
+    If the browser authorization does not complete automatically, you can connect using an access token:
+
+    1. In your Sourcegraph instance, go to **Account Settings > Access Tokens**
+    2. Click **+ Generate new token**, give it a name, and click **Generate**
+    3. Copy the token
+    4. Back in VS Code, click **Sign In to Your Enterprise Instance**, choose **Sign In to Sourcegraph Instances v5.1 and above**, and paste your token when prompted
+
+    <Warning>
+      Store your access token securely. Treat it like a password — do not commit it to source control.
+    </Warning>
+  </Step>
+
+  <Step title="Verify the connection">
+    Once connected, click the Cody icon in the Activity Bar again. The Cody panel opens in the sidebar.
+
+    To confirm that Cody is working, create a new file called `code.js` and type:
+
+    ```javascript
+    function bubbleSort(array) {}
+    ```
+
+    Cody will provide an autocomplete suggestion in dimmed gray text. Press `Tab` to accept it.
+  </Step>
+</Steps>
+
+## Use chat
+
+Chat is the most direct way to interact with Cody. Open the Cody sidebar and type a question in the input field at the top of the panel.
+
+<Steps>
+  <Step title="Ask a question about your code">
+    Click the Cody icon to open the chat panel. By default, the input includes context chips for your current file and repository.
+
+    Try asking:
+
+    - "What does this file do?"
+    - "Explain this codebase in three to four lines"
+    - "Are there any performance issues in this code?"
+
+    Cody will respond with an explanation, pulling context from the files shown in the context chips.
+  </Step>
+
+  <Step title="Add more context with @-mentions">
+    Type `@` in the chat input to open the context picker. You can add:
+
+    - `@filename` — include a specific file
+    - `@#symbolName` — include a function, class, or type definition
+    - `@filepath:1-50` — include a specific line range
+
+    For example:
+
+    ```
+    @src/utils/auth.ts How does the token validation work?
+    ```
+  </Step>
+
+  <Step title="Apply a code suggestion">
+    When Cody responds with a code block, you have three options:
+
+    - Click the **Copy** icon to copy the code to your clipboard
+    - Click **Insert at cursor** to insert the code at your current cursor position
+    - Click **Apply** to use **Smart Apply** — Cody will analyze your open file, find the right location, and insert a diff for you to review
+  </Step>
+</Steps>
+
+## Use autocomplete
+
+Cody provides real-time inline code suggestions as you type.
+
+<Steps>
+  <Step title="Start typing in any file">
+    Open any code file and start typing a function or expression. Cody will suggest a completion in dimmed gray text after a brief pause.
+  </Step>
+
+  <Step title="Accept or dismiss suggestions">
+    - Press `Tab` to accept the full suggestion
+    - Press `Esc` to dismiss it
+    - Continue typing to refine the suggestion
+
+    Cody's default autocomplete model is **DeepSeek V2**, which is optimized for low latency and high accuracy across single-line and multi-line completions.
+  </Step>
+</Steps>
+
+## Refactor code with inline edit
+
+You can request code edits inline without opening the chat panel.
+
+<Steps>
+  <Step title="Select the code you want to change">
+    Highlight a function or block of code in your editor.
+  </Step>
+
+  <Step title="Open the inline edit input">
+    Press `Opt+K` (macOS) or `Alt+K` (Windows/Linux) to open the **Edit Code** input field above the selection.
+  </Step>
+
+  <Step title="Describe the change">
+    Type a description of the edit you want, for example:
+
+    ```
+    Refactor to sort dates in descending order
+    ```
+
+    Press `Enter`. Cody generates a diff in seconds.
+  </Step>
+
+  <Step title="Review and accept">
+    Review the proposed diff. Click **Accept** to apply it, **Reject** to dismiss, or **Edit & Retry** to iterate on your prompt.
+  </Step>
+</Steps>
+
+## Debug code
+
+Cody can identify and fix errors directly in your editor.
+
+<Steps>
+  <Step title="Notice an error in your code">
+    When VS Code detects an error, a red underline and a lightbulb icon appear next to the problematic line.
+  </Step>
+
+  <Step title="Ask Cody to fix it">
+    Click the **lightbulb** icon and select **Ask Cody to fix**. Cody analyzes the error and generates a suggested fix with a diff view.
+  </Step>
+
+  <Step title="Accept or reject the fix">
+    Review the proposed change. Click **Accept** to apply it or **Undo** to discard.
+  </Step>
+</Steps>
+
+## Use prompts
+
+Prompts are pre-built or custom templates that automate common tasks.
+
+<Steps>
+  <Step title="Open the prompts list">
+    In the Cody chat panel, click the **Prompts** dropdown to see available prompts. Built-in prompts include:
+
+    - **document-code** — Generate inline documentation for a function or class
+    - **explain-code** — Get a plain-language explanation of selected code
+    - **find-code-smells** — Identify potential issues or anti-patterns
+    - **generate-unit-tests** — Generate unit tests for a function
+  </Step>
+
+  <Step title="Run a prompt">
+    Select code in your editor, then click a prompt from the list. Cody will run the prompt using your selection as context.
+
+    For prompts in **Edit code** mode (like `document-code`), Cody applies the result directly to your file.
+  </Step>
+
+  <Step title="Create a custom prompt">
+    Go to **Tools > Prompt Library** in your Sourcegraph instance to create and save your own prompts. Custom prompts appear in the Cody chat panel automatically.
+  </Step>
+</Steps>
+
+## Keyboard shortcuts
+
+| Action | macOS | Windows / Linux |
+|---|---|---|
+| Open / toggle chat | `Opt+L` | `Alt+L` |
+| New chat session | `Shift+Opt+L` | `Shift+Alt+L` |
+| Inline edit | `Opt+K` | `Alt+K` |
+| Quick fix menu | `Cmd+.` | `Ctrl+.` |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Capabilities" icon="star" href="/cody/capabilities">
+    Learn about all Cody features in depth, including auto-edit, prompts, and context filters.
+  </Card>
+  <Card title="Clients" icon="plug" href="/cody/clients">
+    Set up Cody in JetBrains, Visual Studio, or use the CLI and web app.
+  </Card>
+</CardGroup>

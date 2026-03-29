@@ -1,0 +1,167 @@
+---
+title: "Code Search overview"
+description: "Search across every repository, branch, and code host simultaneously using literal, regex, and structural search."
+---
+
+**Code Search** lets you find, navigate, and understand code across all your repositories and code hosts in real time. Whether you're tracking down a bug, auditing API usage, or understanding an unfamiliar codebase, Code Search gives you the query power to find exactly what you need—without cloning repos or waiting for indexing.
+
+<Note>
+  Code Search is available on Enterprise Starter and Enterprise plans, and through the VS Code and JetBrains editor extensions.
+</Note>
+
+## Why Code Search
+
+Large organizations accumulate code across dozens of code hosts, hundreds of repositories, and thousands of branches. Traditional tools search one repository at a time. Sourcegraph Code Search operates across your entire connected codebase simultaneously:
+
+- Search all repositories on GitHub, GitLab, Bitbucket, Gerrit, and more from a single query
+- Search any branch or commit, not just the default branch
+- Results are always up to date—Sourcegraph fetches repository contents on any user action and makes new commits available immediately
+- Use regular expressions, boolean operators, and structural patterns to express precise queries
+- Symbol, diff, and commit search let you understand how code has changed over time
+
+## Supported code hosts
+
+Code Search works with all major code hosts:
+
+<Columns cols={2}>
+  <Card title="GitHub & GitHub Enterprise" icon="github">
+    Search public and private repositories hosted on GitHub.com or a self-hosted GitHub Enterprise instance.
+  </Card>
+  <Card title="GitLab & GitLab Self-Managed" icon="gitlab">
+    Search repositories on GitLab.com or your own GitLab instance.
+  </Card>
+  <Card title="Bitbucket Cloud & Server" icon="bitbucket">
+    Connect Bitbucket Cloud or Bitbucket Data Center repositories.
+  </Card>
+  <Card title="Gerrit" icon="code">
+    Search code reviewed and hosted on Gerrit.
+  </Card>
+  <Card title="Azure DevOps" icon="microsoft">
+    Search repositories in Azure DevOps organizations.
+  </Card>
+  <Card title="Other Git hosts" icon="git-branch">
+    Any Git-based host accessible over HTTPS or SSH can be connected.
+  </Card>
+</Columns>
+
+## Search types
+
+Sourcegraph supports three search modes. You can switch between them using the toggle buttons in the search bar or by specifying `patternType:` in the query.
+
+<Tabs>
+  <Tab title="Keyword (default)">
+    Keyword search matches individual terms anywhere in the document or filename. Terms are matched independently; `foo bar` finds files containing both `foo` and `bar` anywhere.
+
+    Use double quotes to match a phrase exactly: `"foo bar"` matches only when the words appear together in that order.
+
+    Embed a regular expression inside `/...` to mix literal terms with regex in the same query:
+
+    ```text
+    logger.Error /timeout|deadline/
+    ```
+
+    Keyword search replaced `standard` as the default pattern type in Sourcegraph 5.4.
+  </Tab>
+  <Tab title="Regular expression">
+    Enable the `(.*)` toggle or use `patternType:regexp` to treat all patterns as RE2 regular expressions. Spaces between patterns become `.*?` for fuzzy matching.
+
+    ```text
+    func\s+\w+\(ctx\s+context\.Context
+    ```
+
+    Sourcegraph uses [RE2 syntax](https://golang.org/s/re2syntax). Matching is case-insensitive by default; use the `Aa` toggle or `case:yes` to enable case sensitivity.
+  </Tab>
+  <Tab title="Structural">
+    Structural search uses [Comby](https://comby.dev/) pattern matching to find syntactic code structures regardless of whitespace and formatting. Use `:[variable]` as a hole that matches any code.
+
+    ```text
+    try { :[body] } catch (:[err]) { }
+    ```
+
+    Structural search is especially useful for finding code patterns that span multiple lines or where exact formatting varies across the codebase.
+  </Tab>
+</Tabs>
+
+## Running your first search
+
+<Steps>
+  <Step title="Open the search bar">
+    Navigate to your Sourcegraph instance. The search bar is on the home page and at the top of every page.
+  </Step>
+  <Step title="Enter a query">
+    Type a term, phrase, or pattern. For example, to find all uses of `http.NewRequest` in Go files:
+
+    ```text
+    http.NewRequest lang:go
+    ```
+  </Step>
+  <Step title="Refine with filters">
+    Add filters to narrow results by repository, file path, language, author, or time. Filters can be combined freely:
+
+    ```text
+    http.NewRequest lang:go repo:myorg/ -file:_test\.go
+    ```
+  </Step>
+  <Step title="Explore result types">
+    Switch from code results to commit diffs, commit messages, or symbols using `type:diff`, `type:commit`, or `type:symbol`.
+  </Step>
+</Steps>
+
+## Key capabilities
+
+<AccordionGroup>
+  <Accordion title="Search across branches and commits">
+    By default, Sourcegraph searches the HEAD of the default branch. Use `rev:` or append `@revision` to the `repo:` filter to search any branch, tag, or commit hash:
+
+    ```text
+    repo:^github\.com/myorg/myrepo$@release-2.0 deprecatedFunction
+    ```
+
+    Search multiple revisions at once by separating them with `:`:
+
+    ```text
+    repo:^github\.com/myorg/myrepo$ rev:v1.0:v2.0 configParser
+    ```
+  </Accordion>
+  <Accordion title="Commit diff and message search">
+    Find code changes over time with `type:diff`, or search commit messages with `type:commit`. Filter by author, date range, and commit message content:
+
+    ```text
+    type:diff after:"2 weeks ago" auth.Logout lang:go
+    ```
+  </Accordion>
+  <Accordion title="Symbol search">
+    Search for functions, classes, variables, and other symbols directly with `type:symbol`. Symbol results also appear in the typeahead as you type, letting you jump straight to a definition:
+
+    ```text
+    type:symbol NewSearchHandler
+    ```
+  </Accordion>
+  <Accordion title="Search contexts">
+    Search contexts let you scope searches to a defined set of repositories and revisions. Use predefined contexts like `context:global`, or create your own to target a specific team's repos or a release branch across multiple repositories:
+
+    ```text
+    context:@myteam/backend-services DatabaseClient
+    ```
+  </Accordion>
+  <Accordion title="Saved searches">
+    Save any query to reuse it and monitor its results on an ongoing basis. Saved searches are useful for tracking known problem patterns, monitoring best-practice compliance, or watching the progress of a refactor.
+  </Accordion>
+</AccordionGroup>
+
+## Explore further
+
+<Columns cols={2}>
+  <Card title="Query syntax" icon="terminal" href="/code-search/queries">
+    Complete reference for all filters, boolean operators, regex patterns, and structural search syntax.
+  </Card>
+  <Card title="Features" icon="list-checks" href="/code-search/features">
+    In-depth docs on saved searches, search contexts, code monitoring, symbol search, and more.
+  </Card>
+  <Card title="Cody AI" icon="sparkles" href="/cody/overview">
+    Use Cody to understand code, generate explanations, and get AI-assisted answers grounded in your codebase.
+  </Card>
+  <Card title="Stream API" icon="plug" href="/api/stream-api">
+    Integrate Code Search results into your own tools using the streaming search API.
+  </Card>
+</Columns>

@@ -1,0 +1,434 @@
+---
+title: 'Cody clients'
+description: 'Install and configure Cody in VS Code, JetBrains, Visual Studio, the web app, or the CLI. Includes installation steps, authentication, and a feature comparison.'
+---
+
+Cody is available as an extension for VS Code, JetBrains IDEs, and Visual Studio, as well as via the Sourcegraph web app and a command-line interface. Choose the client that fits your workflow.
+
+<CardGroup cols={3}>
+  <Card title="VS Code" icon="code" href="#vs-code">
+    Full-featured extension. Recommended for most users.
+  </Card>
+  <Card title="JetBrains" icon="java" href="#jetbrains">
+    Plugin for IntelliJ, PyCharm, GoLand, and more.
+  </Card>
+  <Card title="Visual Studio" icon="microsoft" href="#visual-studio">
+    Extension for Visual Studio (experimental).
+  </Card>
+  <Card title="Cody Web" icon="globe" href="#cody-web">
+    Browser-based chat, no installation required.
+  </Card>
+  <Card title="Cody CLI" icon="terminal" href="#cody-cli">
+    Command-line interface for scripting and exploration.
+  </Card>
+  <Card title="Enterprise setup" icon="building" href="#enterprise">
+    Configure Cody for a self-hosted Sourcegraph instance.
+  </Card>
+</CardGroup>
+
+---
+
+## VS Code
+
+The Cody extension for VS Code provides the full set of Cody features: chat, auto-edit, autocomplete, inline edits, prompts, and Smart Apply.
+
+### Installation
+
+<Steps>
+  <Step title="Install the extension">
+    Open VS Code and press `Cmd+Shift+X` (macOS) or `Ctrl+Shift+X` (Windows/Linux) to open the **Extensions** panel.
+
+    Search for **Cody AI** and click **Install**, or install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=sourcegraph.cody-ai).
+  </Step>
+
+  <Step title="Sign in to Sourcegraph">
+    Click the **Cody** icon in the Activity Bar. Click **Sign In to Your Enterprise Instance** and enter your Sourcegraph instance URL.
+
+    A browser window opens. Click **Authorize** to grant VS Code access to your account.
+  </Step>
+
+  <Step title="Authenticate with an access token (if needed)">
+    If browser authorization does not complete automatically:
+
+    1. In Sourcegraph, go to **Account Settings > Access Tokens**
+    2. Click **+ Generate new token** and copy it
+    3. In VS Code, click **Sign In to Your Enterprise Instance > Sign In to Sourcegraph Instances v5.1 and above**
+    4. Enter your instance URL and paste the token when prompted
+  </Step>
+</Steps>
+
+### VS Code features
+
+| Feature | Details |
+|---|---|
+| Chat | Sidebar panel with context chips, `@-mentions`, LLM selection, and chat history |
+| Autocomplete | Real-time single/multi-line suggestions with `Tab` to accept |
+| Auto-edit | Context-aware insert/delete suggestions based on cursor and recent edits |
+| Inline edit | `Opt+K` / `Alt+K` to open edit input on selected code |
+| Smart Apply | Applies chat code suggestions directly to the right location in your file |
+| Prompts | Access built-in and custom prompts from the chat panel |
+| Context filters | Repo-based include/exclude rules for context control |
+| Image upload | Drag-and-drop, clipboard paste, or attach button (vision models only) |
+
+### Keyboard shortcuts
+
+| Action | macOS | Windows / Linux |
+|---|---|---|
+| Open / toggle chat | `Opt+L` | `Alt+L` |
+| New chat session | `Shift+Opt+L` | `Shift+Alt+L` |
+| Inline edit | `Opt+K` | `Alt+K` |
+| Quick fix menu | `Cmd+.` | `Ctrl+.` |
+
+### Selecting context with @-mentions
+
+In the VS Code chat panel:
+
+- `@filename` — include a file
+- `@filepath:1-50` — include a line range
+- `@#symbolName` — include a function, class, or type definition
+- `@repo` — include a remote repository
+
+File lookups respect `files.exclude`, `search.exclude`, and `.gitignore`. Cody tracks token usage as you add files, and warns you when approaching the context window limit.
+
+### VS Code forks
+
+Cody also works with VS Code forks such as Cursor, Gitpod, and IDX. Select **Sign in with URL and access token**, generate an access token, and use `https://sourcegraph.com` (or your Enterprise URL) when prompted.
+
+---
+
+## JetBrains
+
+The Cody plugin supports all major JetBrains IDEs.
+
+### Supported IDEs
+
+- Android Studio
+- AppCode
+- CLion
+- DataGrip
+- GoLand
+- IntelliJ IDEA (Community and Ultimate)
+- PhpStorm
+- PyCharm (Community and Professional)
+- Rider
+- RubyMine
+- WebStorm
+
+### Installation
+
+<Steps>
+  <Step title="Install the plugin">
+    Open your JetBrains IDE and go to **Settings** (`⌘+,` on macOS, `Ctrl+Alt+S` on Windows/Linux) > **Plugins**.
+
+    Search for **Cody: AI Coding Assistant with Autocomplete & Chat** and click **Install**.
+
+    Alternatively, install from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/9682-cody-ai-by-sourcegraph).
+  </Step>
+
+  <Step title="Connect to Sourcegraph">
+    After installation, click the **Cody** icon in the Tool Windows Bar.
+
+    Click **Sign in with an Enterprise Instance** and enter your Sourcegraph instance URL. Click **Authorize in Browser** and complete the authorization.
+
+    To connect manually, click **Show Advanced** and enter an access token from **Account Settings > Access Tokens** in your Sourcegraph instance.
+  </Step>
+</Steps>
+
+<Info>
+  Users must be on JetBrains v2023.2 and Cody plugin v7.0.0 or above to get the updated chat UI. Auto-edit support requires plugin v7.84.0+.
+</Info>
+
+### JetBrains features
+
+| Feature | Details |
+|---|---|
+| Chat | Sidebar panel with `@-mention` context chips, history, and LLM selection |
+| Autocomplete | Single/multi-line suggestions with cycle-through support |
+| Auto-edit | Insert/delete suggestions based on context and edits (v7.84.0+) |
+| Inline edit | `Opt+K` / `Alt+K` on selected code, with Accept / Undo / Show diff |
+| Inline fix | Lightbulb > **Ask Cody to Fix** for detected errors |
+| Smart Apply | Click **Apply** on chat suggestions to insert them at the right location |
+| Prompts | Built-in and custom prompts from the Cody panel |
+| Image upload | Supported with vision-capable models |
+
+### Find Cody actions
+
+Press `Shift` twice in any JetBrains IDE to open **Search Everywhere**. Type `Cody:` to see a full list of available Cody actions and commands.
+
+### Managing accounts
+
+To add or remove an account:
+
+1. Click the Cody icon in the toolbar and select the **Account** icon
+2. Click **Sign Out** to remove, or go to **Settings > Tools > Sourcegraph & Cody > Authentication** to manage multiple accounts
+
+### Update channel
+
+To switch between stable and nightly releases:
+
+1. Open **Settings > Tools > Sourcegraph & Cody**
+2. Under **Update channel**, select `Stable` or `Nightly`
+
+---
+
+## Visual Studio
+
+<Warning>
+  Cody for Visual Studio is experimental. Some features available in VS Code and JetBrains may not yet be supported.
+</Warning>
+
+The Cody extension for Visual Studio provides chat, autocomplete, auto-edit, and inline edits. It supports Visual Studio 17.6 and above.
+
+### Installation
+
+Install the extension from the Visual Studio Marketplace by searching for **Cody AI by Sourcegraph**, or download it directly from the marketplace website.
+
+After installation, click the **Cody** icon in the toolbar and sign in to your Sourcegraph Enterprise instance.
+
+### Visual Studio features
+
+| Feature | Supported |
+|---|---|
+| Chat | ✅ |
+| Chat history | ✅ |
+| Autocomplete | ✅ |
+| Auto-edit | ✅ (v17.6+, requires Fireworks) |
+| @-file mentions | ✅ |
+| @-symbol mentions | ✅ |
+| LLM selection | ✅ |
+| Image upload | — |
+| Smart Apply | — |
+
+### Enabling auto-edit in Visual Studio
+
+In the Cody extension settings, enable both:
+
+1. **Automatically trigger completions**
+2. **Enable Cody Auto-edit**
+
+To switch back to autocomplete, deselect **Enable Cody Auto-edit**.
+
+---
+
+## Cody Web
+
+Cody Web lets you use Cody's chat features directly in your browser through the Sourcegraph web application — no IDE installation required.
+
+### Accessing Cody Web
+
+Sign in to your Sourcegraph Enterprise instance and click **Cody** in the top navigation. The chat interface opens with your repositories available as context.
+
+You can also access Cody Web from Code Search: when viewing a file or repository, click the **Cody** button to open a chat session with that code pre-loaded as context.
+
+### Cody Web features
+
+| Feature | Supported |
+|---|---|
+| Chat | ✅ |
+| Chat history | ✅ |
+| @-file mentions | ✅ |
+| @-symbol mentions | ✅ |
+| Multi-repo context | ✅ |
+| LLM selection | ✅ |
+| Prompts | ✅ |
+| Promoted prompts | ✅ |
+| Image upload | ✅ |
+| Autocomplete | — |
+| Auto-edit | — |
+| Inline edit | — |
+
+---
+
+## Cody CLI
+
+<Info>
+  Cody CLI support is experimental for Enterprise accounts.
+</Info>
+
+The Cody CLI uses the same underlying technology as the IDE plugins but runs from your terminal. Use it for ad-hoc exploration or to automate workflows with scripts.
+
+### Installation
+
+<Tabs>
+  <Tab title="npm">
+    ```shell
+    npm install -g @sourcegraph/cody
+    ```
+  </Tab>
+  <Tab title="yarn">
+    ```shell
+    yarn global add @sourcegraph/cody
+    ```
+  </Tab>
+  <Tab title="pnpm">
+    ```shell
+    pnpm install -g @sourcegraph/cody
+    ```
+  </Tab>
+</Tabs>
+
+Confirm the installation:
+
+```shell
+cody help
+```
+
+### Authentication
+
+<Tabs>
+  <Tab title="Browser (recommended)">
+    ```shell
+    cody auth login --web
+    ```
+
+    This opens a browser window. Authenticate and close the tab when done.
+  </Tab>
+  <Tab title="Access token">
+    ```shell
+    export SRC_ENDPOINT=https://sourcegraph.example.com
+    export SRC_ACCESS_TOKEN=YOUR_TOKEN
+    cody auth login
+    ```
+
+    After running `cody auth login`, the token is stored securely and you do not need to export the environment variables again.
+  </Tab>
+  <Tab title="Environment variables only">
+    If you prefer not to store the token, export the variables before each session:
+
+    ```shell
+    export SRC_ENDPOINT=https://sourcegraph.example.com
+    export SRC_ACCESS_TOKEN=YOUR_TOKEN
+    ```
+
+    On Windows:
+
+    ```powershell
+    $env:SRC_ENDPOINT = "https://sourcegraph.example.com"
+    $env:SRC_ACCESS_TOKEN = "YOUR_TOKEN"
+    ```
+  </Tab>
+</Tabs>
+
+Verify authentication:
+
+```shell
+cody auth whoami
+# ✔ Authenticated as USERNAME on ENDPOINT
+```
+
+### Usage
+
+**Basic chat:**
+
+```shell
+cody chat -m 'Explain React hooks'
+```
+
+**Chat with file context:**
+
+```shell
+cody chat --context-file src/controller.ts -m 'Are there code smells in this file?'
+```
+
+**Chat with remote repository context:**
+
+```shell
+cody chat --context-repo github.com/sourcegraph/cody -m 'What is the agent?'
+```
+
+**Pipe input from stdin:**
+
+```shell
+echo 'Explain React hooks' | cody chat --stdin
+```
+
+**Generate a commit message from a diff:**
+
+```shell
+git diff | cody chat --stdin -m 'Write a commit message for this diff'
+```
+
+**Sign out:**
+
+```shell
+cody auth logout
+```
+
+---
+
+## Enterprise
+
+For organizations running self-hosted or managed Sourcegraph Enterprise, Cody must be enabled by a site administrator.
+
+### Enabling Cody Enterprise
+
+Site admins enable Cody by adding the following to the site configuration:
+
+```json
+"cody.enabled": true
+```
+
+### Model configuration
+
+Enterprise admins configure which LLMs are available to users by editing the `modelConfiguration` section:
+
+```json
+"modelConfiguration": {
+  "sourcegraph": {
+    "modelFilters": {
+      "statusFilter": ["beta", "stable"],
+      "allow": [
+        "anthropic::*",
+        "openai::*",
+        "google::*",
+        "fireworks::*"
+      ]
+    }
+  }
+}
+```
+
+### Context filters
+
+Admins can restrict which repositories Cody uses as context:
+
+```json
+"cody.contextFilters": {
+  "include": [
+    { "repoNamePattern": "^github.com/my-org/.*" }
+  ],
+  "exclude": [
+    { "repoNamePattern": "^github.com/my-org/internal-secrets$" }
+  ]
+}
+```
+
+---
+
+## Feature comparison
+
+### Chat features
+
+| Feature | VS Code | JetBrains | Visual Studio | Web | CLI |
+|---|---|---|---|---|---|
+| Chat | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Chat history | ✅ | ✅ | ✅ | ✅ | — |
+| Edit sent messages | ✅ | ✅ | ✅ | ✅ | — |
+| Smart Apply / Execute | ✅ | — | — | — | — |
+| @-file | ✅ | ✅ | ✅ | ✅ | — |
+| @-symbol | ✅ | — | ✅ | ✅ | — |
+| @-directories | ✅ | ✅ | ✅ | ✅ | — |
+| Image upload | ✅ | ✅ | — | ✅ | — |
+| LLM selection | ✅ | ✅ | ✅ | ✅ | — |
+| Multi-repo context | ✅ | ✅ | ✅ | ✅ | — |
+| Prompts | ✅ | ✅ | ✅ | ✅ | — |
+| Promoted prompts | ✅ | — | — | ✅ | — |
+
+### Autocomplete and auto-edit features
+
+| Feature | VS Code | JetBrains | Visual Studio |
+|---|---|---|---|
+| Single and multi-line autocomplete | ✅ | ✅ | ✅ |
+| Cycle through suggestions | ✅ | ✅ | ✅ |
+| Accept word-by-word | ✅ | — | — |
+| Auto-edit (cursor-based suggestions) | ✅ | ✅ | — |

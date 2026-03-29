@@ -1,0 +1,162 @@
+---
+title: 'Quickstart'
+description: 'Get up and running with Sourcegraph. Choose between a managed Cloud instance or a self-hosted deployment.'
+---
+
+Sourcegraph is available as a fully managed cloud service or as a self-hosted deployment on your own infrastructure. This guide walks you through both paths.
+
+<CardGroup cols={2}>
+  <Card title="Sourcegraph Cloud" icon="cloud" href="#sourcegraph-cloud">
+    Managed, single-tenant instance hosted by Sourcegraph. No infrastructure required.
+  </Card>
+  <Card title="Self-hosted" icon="server" href="#self-hosted">
+    Deploy on your own infrastructure using Docker Compose or Kubernetes.
+  </Card>
+</CardGroup>
+
+## Sourcegraph Cloud
+
+Sourcegraph Cloud gives you a dedicated, single-tenant instance that Sourcegraph hosts, manages, and upgrades on your behalf. It's the fastest way to get your team up and running.
+
+### Sign up and request an instance
+
+<Steps>
+  <Step title="Request a Cloud instance">
+    Visit [sourcegraph.com](https://about.sourcegraph.com/get-started?t=enterprise) and start a free trial. Sourcegraph will provision a dedicated instance for your organization at a URL like `your-org.sourcegraph.com`.
+  </Step>
+  <Step title="Sign in as site admin">
+    After your instance is provisioned, sign in with the admin credentials provided during setup. The first user to sign in becomes the site administrator.
+  </Step>
+  <Step title="Connect your code hosts">
+    Navigate to **Site Admin → Manage code hosts → Add code host** and connect your repositories. Sourcegraph supports:
+
+    <Tabs>
+      <Tab title="GitHub">
+        Connect GitHub.com or GitHub Enterprise. You can authenticate using a GitHub App (recommended) or a personal access token.
+
+        1. Go to **Site Admin → Manage code hosts → Add code host**
+        2. Select **GitHub**
+        3. Follow the prompts to install the Sourcegraph GitHub App into your organization, or enter a personal access token with `repo` and `read:org` scopes
+        4. Configure which repositories to sync (all repos, selected repos, or repos matching a pattern)
+
+        See the [GitHub code host docs](/admin/config) for full configuration options.
+      </Tab>
+      <Tab title="GitLab">
+        Connect GitLab.com or a self-managed GitLab instance.
+
+        1. Go to **Site Admin → Manage code hosts → Add code host**
+        2. Select **GitLab**
+        3. Enter your GitLab instance URL and a personal access token with `read_api` and `read_repository` scopes
+        4. Configure which projects to sync
+
+        See the [GitLab code host docs](/admin/config) for full configuration options.
+      </Tab>
+      <Tab title="Bitbucket">
+        Connect Bitbucket Cloud or Bitbucket Server / Bitbucket Data Center.
+
+        1. Go to **Site Admin → Manage code hosts → Add code host**
+        2. Select **Bitbucket Cloud** or **Bitbucket Server**
+        3. Provide your workspace credentials or server URL and authentication token
+        4. Configure which repositories to sync
+
+        See the [admin config docs](/admin/config) for full configuration options.
+      </Tab>
+    </Tabs>
+
+    <Tip>
+      You can connect multiple code hosts to the same Sourcegraph instance. Sourcegraph will search across all of them simultaneously.
+    </Tip>
+  </Step>
+  <Step title="Wait for repositories to sync">
+    After connecting a code host, Sourcegraph begins cloning and indexing your repositories. You can monitor sync progress at **Site Admin → Repositories**. Indexing time varies based on the number and size of repositories.
+  </Step>
+  <Step title="Run your first search">
+    Navigate to the Sourcegraph home page and enter a search query in the search box. Some examples to try:
+
+    ```text
+    # Find all uses of a function across all repos
+    myCriticalFunction
+
+    # Regex search across a specific repo
+    repo:my-org/my-repo func\w+Error
+
+    # Search for a pattern in a specific language
+    lang:go fmt.Errorf\(.*%w
+
+    # Search commit diffs for changes to a function
+    type:diff myCriticalFunction
+    ```
+
+    See the [Code Search queries reference](/code-search/queries) for the full query syntax.
+  </Step>
+  <Step title="Invite your team">
+    Navigate to **Site Admin → Users and auth → Users → + Create user** to add team members, or configure SSO to allow self-service sign-in.
+
+    For SSO configuration, see the [authentication docs](/admin/auth).
+  </Step>
+</Steps>
+
+### What's next for Cloud users
+
+<CardGroup cols={2}>
+  <Card title="Cloud instance setup" icon="gear" href="/getting-started/cloud-instance">
+    Full guide to configuring your Cloud instance: SSO, email, and team management.
+  </Card>
+  <Card title="Take the tour" icon="map" href="/getting-started/tour">
+    See Sourcegraph features demonstrated through real-world developer workflows.
+  </Card>
+  <Card title="Try Cody AI" icon="robot" href="/cody/quickstart">
+    Set up Cody in your editor and run your first AI-assisted interaction.
+  </Card>
+  <Card title="Try Deep Search" icon="brain" href="/deep-search">
+    Ask natural language questions about your codebase and get sourced answers.
+  </Card>
+</CardGroup>
+
+---
+
+## Self-hosted
+
+Self-hosted deployment gives you full control over your Sourcegraph environment. You run Sourcegraph on your own infrastructure using Docker Compose (for smaller teams) or Kubernetes (for larger deployments).
+
+<Note>
+  Self-hosted deployment requires infrastructure setup and ongoing maintenance. If you want to get started quickly without managing infrastructure, use [Sourcegraph Cloud](#sourcegraph-cloud).
+</Note>
+
+The self-hosted deployment documentation covers:
+
+- System requirements and prerequisites
+- Docker Compose and Kubernetes deployment options
+- Configuring code hosts, authentication, and storage
+- Upgrading and scaling your instance
+
+<Card title="Self-hosted deployment guide" icon="server" href="/self-hosted/deployment">
+  Complete instructions for deploying Sourcegraph on your own infrastructure.
+</Card>
+
+---
+
+## Explore Sourcegraph features
+
+Once you have a running instance with repositories connected, explore what Sourcegraph can do:
+
+<CardGroup cols={2}>
+  <Card title="Code Search" icon="magnifying-glass" href="/code-search/overview">
+    Search across all your repos with regex, structural, and diff search.
+  </Card>
+  <Card title="Cody AI" icon="wand-magic-sparkles" href="/cody/overview">
+    AI assistant with full context over your codebase.
+  </Card>
+  <Card title="Code Navigation" icon="arrow-pointer" href="/code-navigation">
+    IDE-like go-to-definition and find-references across all repos.
+  </Card>
+  <Card title="Batch Changes" icon="layer-group" href="/batch-changes">
+    Automate large-scale changes across many repositories.
+  </Card>
+  <Card title="Code Insights" icon="chart-line" href="/code-insights">
+    Track codebase trends and migration progress over time.
+  </Card>
+  <Card title="Deep Search" icon="brain" href="/deep-search">
+    Agentic AI search that answers complex questions about your code.
+  </Card>
+</CardGroup>

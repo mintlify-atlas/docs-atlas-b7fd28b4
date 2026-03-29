@@ -1,0 +1,97 @@
+{
+  "projectType": "saas",
+  "projectName": "Sourcegraph",
+  "projectDescription": "Sourcegraph is a code intelligence platform that helps developers search, understand, and navigate large codebases with AI-powered assistance.",
+  "theme": "luma",
+  "primaryColor": "#e54e43",
+  "lightColor": "#61201d",
+  "darkColor": "#040404",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "getting-started/quickstart",
+              "getting-started/tour",
+              "getting-started/cloud-instance"
+            ]
+          },
+          {
+            "group": "Cody AI Assistant",
+            "pages": [
+              "cody/overview",
+              "cody/quickstart",
+              "cody/capabilities",
+              "cody/clients"
+            ]
+          },
+          {
+            "group": "Code Search",
+            "pages": [
+              "code-search/overview",
+              "code-search/queries",
+              "code-search/features"
+            ]
+          },
+          {
+            "group": "Platform Features",
+            "pages": [
+              "deep-search",
+              "batch-changes",
+              "code-navigation",
+              "code-insights"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Admin & API",
+        "groups": [
+          {
+            "group": "Administration",
+            "pages": [
+              "admin/overview",
+              "admin/auth",
+              "admin/config",
+              "self-hosted/overview",
+              "self-hosted/deployment"
+            ]
+          },
+          {
+            "group": "Integrations & API",
+            "pages": [
+              "api/overview",
+              "api/graphql",
+              "api/stream-api",
+              "api/mcp",
+              "integration/overview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Code Search across all repositories and code hosts with regex and boolean queries",
+    "Cody AI coding assistant with chat, autocomplete, and code editing",
+    "Deep Search with AI agent for natural language code questions",
+    "Batch Changes for large-scale code refactoring across many repositories",
+    "Code Navigation with precise jump-to-definition and find-references",
+    "Code Insights for tracking migrations, vulnerabilities, and codebase trends",
+    "Enterprise-grade admin with SSO, RBAC, and self-hosted deployment options",
+    "MCP server and streaming search API for AI agent integrations"
+  ],
+  "publicApiSurface": [
+    "GET /api/stream — Streaming search results API",
+    "GraphQL API — /api/graphql for querying repositories, files, and search",
+    "REST API — /api-reference for versioned external integrations (Sourcegraph 7.0+)",
+    "MCP server — /api/mcp for AI agent and application integration",
+    "Analytics API — /analytics/api for accessing Sourcegraph analytics data",
+    "Batch Changes API — create and manage batch specs via GraphQL",
+    "Code Insights API — query insight data and create custom dashboards"
+  ]
+}

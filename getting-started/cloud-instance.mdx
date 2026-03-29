@@ -1,0 +1,209 @@
+---
+title: 'Setting up a Cloud instance'
+description: 'Configure your Sourcegraph Cloud instance: connect code hosts, set up authentication, invite users, and enable enterprise features.'
+---
+
+Sourcegraph Cloud provides a single-tenant, fully managed instance hosted and operated by Sourcegraph. Your instance runs on dedicated infrastructure at a URL like `your-org.sourcegraph.com`. Sourcegraph handles provisioning, upgrades, scaling, and availability so your team can focus on using the platform.
+
+This guide covers the essential setup steps after your Cloud instance is provisioned.
+
+<Note>
+  If you don't have a Cloud instance yet, visit [sourcegraph.com](https://about.sourcegraph.com/get-started?t=enterprise) to start a free trial. Sourcegraph will provision your instance and send you access credentials.
+</Note>
+
+## Connect code hosts
+
+Sourcegraph needs access to your repositories before it can search or navigate your code. Connecting your code hosts is the most important first step.
+
+Navigate to **Site Admin → Manage code hosts → Add code host** and select your provider.
+
+<AccordionGroup>
+  <Accordion title="GitHub" icon="github">
+    Sourcegraph supports GitHub.com and GitHub Enterprise Server.
+
+    **Recommended: GitHub App**
+
+    The GitHub App integration provides the most complete access and is the recommended setup for teams:
+
+    1. Select **GitHub** as the code host type
+    2. Follow the prompts to install the Sourcegraph GitHub App into your GitHub organization
+    3. Choose which repositories to sync: all repositories, selected repositories, or repositories matching a naming pattern
+
+    **Alternative: Personal access token**
+
+    If you prefer to use a token, create a GitHub personal access token with the following scopes: `repo`, `read:org`, `user:email`. Enter the token in the code host configuration form.
+
+    For detailed configuration options and advanced settings, see the [admin config docs](/admin/config).
+  </Accordion>
+  <Accordion title="GitLab" icon="gitlab">
+    Sourcegraph supports GitLab.com and self-managed GitLab instances.
+
+    1. Select **GitLab** as the code host type
+    2. Enter your GitLab instance URL (use `https://gitlab.com` for GitLab.com)
+    3. Create a GitLab personal access token with `read_api` and `read_repository` scopes and enter it in the configuration form
+    4. Specify which groups or projects to sync
+
+    For detailed configuration options and advanced settings, see the [admin config docs](/admin/config).
+  </Accordion>
+  <Accordion title="Bitbucket Cloud" icon="bitbucket">
+    1. Select **Bitbucket Cloud** as the code host type
+    2. Enter your Bitbucket workspace name
+    3. Provide an app password with `Repositories: Read` and `Account: Read` permissions
+    4. Configure which repositories to sync
+
+    For detailed configuration options, see the [admin config docs](/admin/config).
+  </Accordion>
+  <Accordion title="Bitbucket Server / Data Center" icon="server">
+    1. Select **Bitbucket Server** as the code host type
+    2. Enter your Bitbucket Server URL
+    3. Provide a personal access token or username/password credentials
+    4. Configure which repositories to sync
+
+    For detailed configuration options, see the [admin config docs](/admin/config).
+  </Accordion>
+  <Accordion title="Other Git hosts" icon="code-branch">
+    You can connect any Git-based code host using a generic Git URL configuration. This works with self-hosted Gitea, Azure DevOps, AWS CodeCommit, and any other Git server.
+
+    For instructions, see the [admin config docs](/admin/config).
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  You can connect multiple code hosts to the same Sourcegraph instance. All repositories across all connected hosts are searchable simultaneously.
+</Tip>
+
+After adding a code host, Sourcegraph begins cloning and indexing your repositories. Monitor sync progress at **Site Admin → Repositories**. Indexing time depends on the number and size of repositories.
+
+---
+
+## Set up authentication (SSO)
+
+By default, Sourcegraph allows users to create accounts with a username and password. For teams, configuring single sign-on (SSO) is strongly recommended so that:
+
+- Users can sign in with their existing corporate identity
+- Access is automatically revoked when an employee leaves
+- You don't need to manage passwords separately
+
+Sourcegraph supports the following authentication providers:
+
+<CardGroup cols={2}>
+  <Card title="SAML" icon="shield-halved" href="/admin/auth">
+    Integrate with Okta, Azure AD, OneLogin, PingFederate, and other SAML identity providers.
+  </Card>
+  <Card title="OpenID Connect" icon="id-card" href="/admin/auth">
+    Integrate with Google Workspace, Azure AD, and any OIDC-compliant identity provider.
+  </Card>
+  <Card title="GitHub OAuth" icon="github" href="/admin/auth">
+    Allow users to sign in with their GitHub accounts.
+  </Card>
+  <Card title="GitLab OAuth" icon="gitlab" href="/admin/auth">
+    Allow users to sign in with their GitLab accounts.
+  </Card>
+</CardGroup>
+
+Configure your authentication provider at **Site Admin → Site configuration** or see the [authentication documentation](/admin/auth) for full setup instructions.
+
+<Warning>
+  If you do not have the required permissions or role to configure SSO yourself, create a second admin account for a team member who does, then have them complete the SSO setup. Navigate to **Site Admin → Users and auth → Users → + Create user** and assign them the `site-admin` role.
+</Warning>
+
+---
+
+## Invite users
+
+Once authentication is configured, you can bring your team onto Sourcegraph.
+
+### Invite individual users
+
+1. Navigate to **Site Admin → Users and auth → Users**
+2. Click **+ Create user**
+3. Enter the user's email address and username
+4. Click **Create account**
+
+Sourcegraph will send an invitation email with a link to set their password (requires email configuration — see below).
+
+### Self-service sign-up via SSO
+
+If you've configured an SSO provider, users can sign in at your Sourcegraph URL and their account will be created automatically on first login. No manual invitation is needed.
+
+### Manage user roles
+
+Sourcegraph has two roles:
+
+- **User** — can search, navigate code, and use all developer features
+- **Site admin** — has full access to site configuration, user management, and code host settings
+
+Assign the site admin role at **Site Admin → Users and auth → Users** by clicking on a user and toggling the admin toggle.
+
+---
+
+## Configure email
+
+By default, a Sourcegraph Cloud instance cannot send outbound email. Email is required for:
+
+- Password reset links for non-SSO users
+- Email-based user invitations
+- Code monitor alert notifications
+
+To enable email, configure an SMTP server at **Site Admin → Site configuration**. Add the following to your site configuration JSON:
+
+```json
+{
+  "email.smtp": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "username": "smtp-user@example.com",
+    "password": "your-smtp-password",
+    "authentication": "PLAIN"
+  },
+  "email.address": "sourcegraph@your-org.com"
+}
+```
+
+You can use any SMTP provider: Amazon SES, SendGrid, Mailgun, Google Workspace, or your own mail server. See the [email configuration docs](/admin/config) for all options.
+
+---
+
+## Enterprise features
+
+Sourcegraph Cloud includes the full suite of enterprise features. Key capabilities to configure:
+
+<CardGroup cols={2}>
+  <Card title="Precise code navigation" icon="bullseye" href="/code-navigation">
+    Upload SCIP/LSIF data to enable compiler-accurate go-to-definition and find-references across 11 languages. Auto-indexing can generate this data automatically.
+  </Card>
+  <Card title="Code Insights" icon="chart-line" href="/code-insights">
+    Track codebase trends over time. Build dashboards to measure migrations, adoption, and code health.
+  </Card>
+  <Card title="Batch Changes" icon="layer-group" href="/batch-changes">
+    Automate large-scale code changes across all connected repositories. Create and track pull requests from a single interface.
+  </Card>
+  <Card title="Deep Search" icon="brain" href="/deep-search">
+    Ask natural language questions and get sourced, comprehensive answers from an AI agent that explores your codebase.
+  </Card>
+  <Card title="Cody AI" icon="robot" href="/cody/overview">
+    AI code assistant with context over your entire organization's codebase. Available in VS Code, JetBrains, and the web UI.
+  </Card>
+  <Card title="MCP Server" icon="network-wired" href="/api/mcp">
+    Connect AI tools and IDEs to Sourcegraph via the Model Context Protocol.
+  </Card>
+</CardGroup>
+
+---
+
+## Additional resources
+
+<CardGroup cols={2}>
+  <Card title="Take the tour" icon="map" href="/getting-started/tour">
+    See Sourcegraph features through real-world developer workflows.
+  </Card>
+  <Card title="Search query syntax" icon="magnifying-glass" href="/code-search/queries">
+    Learn the full Sourcegraph search query language.
+  </Card>
+  <Card title="Admin overview" icon="gear" href="/admin/overview">
+    Full reference for site administration settings and configuration.
+  </Card>
+  <Card title="Community and support" icon="comments" href="https://discord.gg/s2qDtYGnAE">
+    Join the Sourcegraph Discord community or contact support at support@sourcegraph.com.
+  </Card>
+</CardGroup>

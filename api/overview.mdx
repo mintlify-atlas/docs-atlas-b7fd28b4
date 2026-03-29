@@ -1,0 +1,114 @@
+---
+title: "API overview"
+description: "Connect to Sourcegraph programmatically using the REST API, GraphQL API, streaming search API, or MCP server."
+---
+
+Sourcegraph exposes several APIs for building integrations, automating workflows, and connecting AI tools to your codebase.
+
+<CardGroup cols={2}>
+  <Card title="REST API" icon="code" href="/api/overview#rest-api">
+    A versioned, stable REST API introduced in Sourcegraph 7.0. Recommended for new integrations.
+  </Card>
+  <Card title="GraphQL API" icon="diagram-project" href="/api/graphql">
+    A debug API for diagnostics and simple tooling. No backwards-compatibility guarantees.
+  </Card>
+  <Card title="Streaming search API" icon="bolt" href="/api/stream-api">
+    Consume search results as a real-time server-sent event stream. Used by the Sourcegraph UI.
+  </Card>
+  <Card title="MCP server" icon="network-wired" href="/api/mcp">
+    Connect AI agents and coding tools to Sourcegraph code search via the Model Context Protocol.
+  </Card>
+</CardGroup>
+
+## REST API
+
+Starting in [Sourcegraph 7.0](https://sourcegraph.com/changelog/releases/7.0), a versioned external REST API is available for building custom integrations. You can browse available operations and download the OpenAPI schema at `/api-reference` on your Sourcegraph instance (for example, `https://sourcegraph.example.com/api-reference`).
+
+Sourcegraph is committed to backwards compatibility for integrations built on this API, with migration assistance provided for any breaking changes.
+
+<Note>
+  The REST API is a work in progress. Capabilities are being ported over incrementally. If you need to build an integration that isn't yet served by the REST API, contact [support@sourcegraph.com](mailto:support@sourcegraph.com).
+</Note>
+
+## Authentication
+
+All Sourcegraph APIs use the same authentication methods.
+
+### Getting an access token
+
+<Steps>
+  <Step title="Open your user settings">
+    Sign in to your Sourcegraph instance and click your avatar in the top-right corner. Select **Settings**.
+  </Step>
+  <Step title="Navigate to access tokens">
+    In the left sidebar, click **Access tokens**.
+  </Step>
+  <Step title="Generate a new token">
+    Click **Generate new token**, give it a descriptive name, select the required scopes, and click **Generate token**.
+  </Step>
+  <Step title="Copy the token">
+    Copy the token immediately — it is only shown once. Store it in a secure location such as a secrets manager or environment variable.
+  </Step>
+</Steps>
+
+<Tip>
+  For automated scripts, CI/CD pipelines, and production integrations, create a dedicated user account with the required permissions rather than using a personal access token. This provides better security and auditing.
+</Tip>
+
+### Using your token
+
+Pass your access token in the `Authorization` header on every request:
+
+```bash
+curl -H "Authorization: token YOUR_TOKEN" \
+  https://sourcegraph.example.com/.api/graphql
+```
+
+If you have an OAuth application configured with the `user:all` scope, you can use OAuth Bearer tokens instead:
+
+```bash
+curl -H "Authorization: Bearer YOUR_OAUTH_TOKEN" \
+  https://sourcegraph.example.com/.api/graphql
+```
+
+<Note>
+  OAuth access tokens are short-lived. Check the `expires_in` field in the token response and refresh proactively using your refresh token before expiration.
+</Note>
+
+### Sudo tokens
+
+Site admins can create access tokens with the `site-admin:sudo` scope, which allows performing actions as any user. This is useful for service integrations where individual users should not need to authenticate separately.
+
+```bash
+curl -H 'Authorization: token-sudo user="USERNAME",token="YOUR_TOKEN"' \
+  -d '{"query": "query { currentUser { username } }"}' \
+  https://sourcegraph.example.com/.api/graphql
+```
+
+## Base URL
+
+Replace `sourcegraph.example.com` in all examples with your Sourcegraph instance URL. For Sourcegraph Cloud, use `sourcegraph.com`.
+
+| API | Endpoint |
+|-----|----------|
+| REST API reference | `https://sourcegraph.example.com/api-reference` |
+| GraphQL API | `https://sourcegraph.example.com/.api/graphql` |
+| Streaming search | `https://sourcegraph.example.com/.api/search/stream` |
+| MCP server | `https://sourcegraph.example.com/.api/mcp` |
+
+## Choosing an API
+
+<CardGroup cols={2}>
+  <Card title="Building a new integration?" icon="plus" href="/api/overview#rest-api">
+    Use the **REST API**. It has formal stability guarantees and backwards-compatibility commitments.
+  </Card>
+  <Card title="Consuming search results in real time?" icon="bolt" href="/api/stream-api">
+    Use the **streaming search API**. It's how the Sourcegraph UI works and supports exhaustive searches over large result sets.
+  </Card>
+  <Card title="Connecting an AI agent or IDE?" icon="robot" href="/api/mcp">
+    Use the **MCP server**. It exposes Sourcegraph's code search and navigation capabilities to any MCP-compatible AI tool.
+  </Card>
+  <Card title="Debugging or diagnostics?" icon="bug" href="/api/graphql">
+    Use the **GraphQL API**. It provides broad access to Sourcegraph data but without compatibility guarantees.
+  </Card>
+</CardGroup>

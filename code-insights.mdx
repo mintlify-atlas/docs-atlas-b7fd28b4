@@ -1,0 +1,163 @@
+---
+title: Code Insights
+description: Track and visualize metrics across your entire codebase over time — migrations, dependency versions, vulnerability remediation, code health, and more.
+---
+
+Code Insights turns your codebase into a time-series data source. Any pattern you can express as a Sourcegraph search query can become a chart that shows how that pattern has changed over days, weeks, months, or years. Sourcegraph backfills historical data from your version control history, so you get trend lines immediately on creation — no waiting for data to accumulate.
+
+<Note>
+  Code Insights is available on Enterprise plans.
+</Note>
+
+## What you can track
+
+Anything searchable in Sourcegraph is trackable in Code Insights:
+
+- The number of files still using a deprecated API
+- How many repositories have migrated to a new framework version
+- The count of open `TODO` comments across your codebase
+- Which language makes up what percentage of your repositories
+- Whether a known vulnerable dependency version still exists anywhere
+
+Code Insights operates at the repository level, running across thousands of repositories. Results are precise because they are built on the same engine as Code Search.
+
+## Insight types
+
+<Tabs>
+  <Tab title="Search-based insights">
+    Track the count of any pattern expressed as a Sourcegraph search query. Each data series corresponds to one search query, and multiple series can be overlaid on a single chart.
+
+    **Example uses:**
+    - Count of `TODO` comments over time
+    - Adoption rate of a new logging library (number of files importing it)
+    - Number of repositories still calling a deprecated function
+
+    Search-based insights backfill up to a configurable number of historical data points from your Git history.
+  </Tab>
+  <Tab title="Language statistics">
+    Visualize the language breakdown of one or more repositories as a pie chart or stacked bar chart. Useful for understanding the composition of a monorepo or tracking shifts in language usage over time.
+  </Tab>
+  <Tab title="Version tracking (detect and track)">
+    Use a capture group in your search query to automatically generate a separate data series for each distinct version found. For example, track every version of a dependency that appears in your `package.json` files — each version gets its own line on the chart without manually configuring individual series.
+  </Tab>
+</Tabs>
+
+## Creating your first insight
+
+This walkthrough creates a search-based insight that tracks the number of `TODO` comments in your codebase over the past year.
+
+<Steps>
+  <Step title="Navigate to Insights">
+    Open your Sourcegraph instance and click **Insights** in the main navigation bar. If you do not see this item, ask your site administrator to enable Code Insights.
+  </Step>
+
+  <Step title="Create a new insight">
+    Click **+ Create insight** on the Insights page.
+  </Step>
+
+  <Step title="Select insight type">
+    On the insight type selection page, choose **Track changes**. This creates a search-based insight where you define one or more search queries to track over time.
+
+    Choose **Detect and track** instead if you want to automatically generate separate series for each distinct captured value (for example, each version of a dependency).
+  </Step>
+
+  <Step title="Select repositories">
+    Choose which repositories to include:
+
+    - Enter specific repository URLs (e.g., `github.com/myorg/myrepo`) separated by commas, or
+    - Check **Run over all repositories** to track the pattern across your entire Sourcegraph instance
+
+    You can also define the scope using a Sourcegraph search query for more flexible filtering.
+  </Step>
+
+  <Step title="Define a data series">
+    A data series becomes a line on the chart.
+
+    - **Name**: Enter a descriptive label such as `TODO count`
+    - **Search query**: Enter the search expression to count — for this example, `TODO`
+    - **Color**: Choose a line color for the chart
+
+    Add additional data series to compare multiple trends on the same chart.
+  </Step>
+
+  <Step title="Configure the chart">
+    - **Title**: Enter a descriptive chart title, such as `TODO comments in myrepo`
+    - **Data point interval**: Choose the time between data points (e.g., 1 month). Sourcegraph provides 12 data points per series, so monthly intervals show one year of history.
+  </Step>
+
+  <Step title="Create and view the insight">
+    Click **Create code insight**. You are taken to the Insights dashboard where your new chart appears immediately, with historical data already populated from your Git history.
+  </Step>
+
+  <Step title="Filter and explore">
+    Click the filter icon on any insight card to open the filters panel. Use regular expressions to include or exclude specific repositories. This lets you drill down into a subset of your codebase without creating a separate insight.
+  </Step>
+</Steps>
+
+## Use cases
+
+<CardGroup cols={2}>
+  <Card title="Migration tracking" icon="arrow-right-arrow-left">
+    Track the progress of a large-scale migration — for example, from one framework to another — by charting the number of files still using the old pattern alongside the number using the new one.
+  </Card>
+  <Card title="Vulnerability remediation" icon="shield-halved">
+    After a CVE disclosure, create an insight to track how many repositories still contain a vulnerable version. Watch the count drop as teams apply patches.
+  </Card>
+  <Card title="Dependency version adoption" icon="layer-group">
+    Use detect-and-track to chart which versions of a key dependency are in use across your organization. Identify which teams are behind and by how much.
+  </Card>
+  <Card title="Code health over time" icon="heart-pulse">
+    Track proxy metrics for code health: `TODO` count, `FIXME` count, or the number of files exceeding a line length threshold. Use these as a signal for technical debt accumulation.
+  </Card>
+  <Card title="Test coverage growth" icon="vial">
+    Count the number of test files or test functions over time to verify that testing practices are improving alongside feature development.
+  </Card>
+  <Card title="API surface area" icon="code">
+    Track how many public API endpoints exist across your services to understand whether the surface area is growing or being consolidated.
+  </Card>
+</CardGroup>
+
+## Dashboards
+
+Insights are organized into dashboards. You can create multiple dashboards to group related insights — for example, a dashboard for security metrics, a dashboard for a specific team's migration work, or a dashboard for platform health.
+
+Each dashboard has configurable visibility: private to you, shared with your organization, or visible to your entire Sourcegraph instance.
+
+From the Insights home page, click **+ Create dashboard** to create a new dashboard and then add insights to it. Insights can appear on multiple dashboards simultaneously.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How far back does backfilling go?">
+    Sourcegraph backfills 12 data points at the configured interval. At a monthly interval, this gives you one year of history. At a weekly interval, about three months. The backfill reads from your Git history, so data is available immediately without waiting for new commits.
+  </Accordion>
+  <Accordion title="Can I track patterns across all repositories?">
+    Yes. When you enable **Run over all repositories**, the insight runs against every repository indexed in your Sourcegraph instance. For very large instances (thousands of repositories), there may be a short delay for initial backfill.
+  </Accordion>
+  <Accordion title="What is the difference between Track changes and Detect and track?">
+    **Track changes** requires you to define each data series manually with a specific search query. **Detect and track** uses a capture group in a single query to automatically generate one series per distinct captured value — useful for tracking all versions of a dependency without manually creating a series for each version.
+  </Accordion>
+  <Accordion title="Can I export insight data?">
+    Yes. Insight data is accessible via the Sourcegraph API, and you can download chart data in CSV format from the insight card menu. This lets you import metrics into external dashboards or spreadsheets.
+  </Accordion>
+  <Accordion title="Do insights respect repository permissions?">
+    Yes. Each user sees only data from repositories they have access to. If you share a dashboard with another user, they see the insight filtered to their accessible repositories, which may differ from what you see.
+  </Accordion>
+</AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Code Search" icon="magnifying-glass" href="/code-search/overview">
+    Write and test the search queries that power your insights before creating the chart.
+  </Card>
+  <Card title="Batch Changes" icon="code-branch" href="/batch-changes">
+    Use Batch Changes to act on the patterns surfaced by Code Insights — for example, automatically opening PRs to fix the issues you are tracking.
+  </Card>
+  <Card title="Deep Search" icon="robot" href="/deep-search">
+    Ask questions about the patterns Code Insights reveals — for example, "Why are there so many TODOs in this module?"
+  </Card>
+  <Card title="Admin overview" icon="gear" href="/admin/overview">
+    Configure Code Insights for your Sourcegraph instance and manage access controls.
+  </Card>
+</CardGroup>

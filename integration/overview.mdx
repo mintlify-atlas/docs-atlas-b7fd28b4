@@ -1,0 +1,145 @@
+---
+title: "Integrations overview"
+description: "Connect Sourcegraph to your editors, browsers, code hosts, and CI/CD pipelines. Browse all available integrations."
+---
+
+Sourcegraph integrates with the tools you already use — editors, browsers, code hosts, and AI assistants — so you can search and navigate code without leaving your workflow.
+
+<CardGroup cols={2}>
+  <Card title="Editor extensions" icon="code" href="/integration/overview#editor-extensions">
+    Search and navigate code in VS Code, JetBrains IDEs, and other editors.
+  </Card>
+  <Card title="Browser extensions" icon="globe" href="/integration/overview#browser-extensions">
+    Add hover tooltips, go-to-definition, and code search to GitHub, GitLab, and Bitbucket in Chrome, Firefox, and Safari.
+  </Card>
+  <Card title="Code host integrations" icon="code-branch" href="/integration/overview#code-host-integrations">
+    Sync repositories, mirror permissions, and enable user authentication from GitHub, GitLab, and Bitbucket.
+  </Card>
+  <Card title="AI tools (MCP)" icon="robot" href="/api/mcp">
+    Connect Cody, Claude, Cursor, and other AI tools to Sourcegraph via the Model Context Protocol.
+  </Card>
+</CardGroup>
+
+## Editor extensions
+
+Sourcegraph's editor integrations let you search and navigate across all your repositories without leaving your IDE or checking out code locally.
+
+<CardGroup cols={2}>
+  <Card title="VS Code" icon="code" href="/cody/clients">
+    Install the Sourcegraph extension from the VS Code Marketplace. Includes Cody AI chat, autocomplete, code search, and go-to-definition across all indexed repositories.
+  </Card>
+  <Card title="JetBrains IDEs" icon="laptop-code" href="/cody/clients">
+    Works with IntelliJ IDEA, PyCharm, GoLand, WebStorm, and all other JetBrains IDEs. Install from the JetBrains Plugin Marketplace.
+  </Card>
+  <Card title="Gitpod" icon="cloud" href="/cody/clients">
+    The Sourcegraph extension is available on the Open VSX Registry for use in Gitpod and other web-based VS Code environments.
+  </Card>
+  <Card title="Open in editor" icon="arrow-up-right-from-square" href="/cody/clients">
+    Configure Sourcegraph to open files directly in your local editor from the Sourcegraph web UI.
+  </Card>
+</CardGroup>
+
+### Installing the VS Code extension
+
+<Steps>
+  <Step title="Open VS Code">
+    Open the Extensions panel with `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (macOS).
+  </Step>
+  <Step title="Search for Sourcegraph">
+    Search for "Sourcegraph" and install the extension published by Sourcegraph.
+  </Step>
+  <Step title="Connect to your instance">
+    Open the Sourcegraph extension settings and enter your Sourcegraph instance URL and access token. Generate a token under **Settings > Access tokens** in your Sourcegraph instance.
+  </Step>
+</Steps>
+
+## Browser extensions
+
+The Sourcegraph browser extension adds code intelligence — hover tooltips, go-to-definition, find references, and code search — directly to your code host and pull request views.
+
+<CardGroup cols={2}>
+  <Card title="Chrome" icon="chrome" href="https://chrome.google.com/webstore/detail/sourcegraph/dgjhfomjieaadpoljlnidmbgkdffpack">
+    Install from the Chrome Web Store. Works on GitHub, GitHub Enterprise, and more.
+  </Card>
+  <Card title="Firefox" icon="firefox" href="https://addons.mozilla.org/en-US/firefox/addon/sourcegraph-for-firefox">
+    Install from Mozilla Add-ons. Supports the same code hosts as Chrome.
+  </Card>
+  <Card title="Safari" icon="safari" href="https://apps.apple.com/us/app/sourcegraph-for-safari/id1543262193">
+    Install from the Mac App Store.
+  </Card>
+  <Card title="Browser search shortcuts" icon="magnifying-glass" href="/integration/overview#browser-extensions">
+    Configure your browser's address bar to search Sourcegraph directly.
+  </Card>
+</CardGroup>
+
+After installing the extension, configure it to point to your Sourcegraph instance URL and access token. Once connected, visit any file or pull request on GitHub to see hover tooltips and code navigation.
+
+<Tip>
+  You can also use the extension against `https://sourcegraph.com` to get code intelligence on public repositories without setting up your own instance.
+</Tip>
+
+## Code host integrations
+
+Sourcegraph connects to your code hosts to sync repositories, enforce access permissions, and allow users to sign in with existing credentials.
+
+<CardGroup cols={2}>
+  <Card title="GitHub" icon="github" href="/admin/config">
+    Sync repositories from GitHub.com or GitHub Enterprise. Mirrors repository permissions and supports GitHub OAuth for user authentication.
+  </Card>
+  <Card title="GitLab" icon="gitlab" href="/admin/config">
+    Sync repositories from GitLab.com or GitLab Self-Managed. Mirrors group and project permissions.
+  </Card>
+  <Card title="Bitbucket Cloud" icon="bitbucket" href="/admin/config">
+    Sync repositories from Bitbucket Cloud with workspace-level permission mirroring.
+  </Card>
+  <Card title="Bitbucket Server / Data Center" icon="server" href="/admin/config">
+    Sync repositories from Bitbucket Server and Bitbucket Data Center with project-level permission mirroring.
+  </Card>
+</CardGroup>
+
+All code host integrations support:
+
+- **Repository syncing** — Sourcegraph indexes selected repositories and keeps them up to date
+- **Permission mirroring** — repository access in Sourcegraph reflects the permissions set on your code host
+- **User authentication** — users can sign in to Sourcegraph using their existing code host credentials (OAuth)
+
+<Note>
+  Code host connections are configured by site admins. See the [administration docs](/admin/config) for setup instructions.
+</Note>
+
+## AI tool integrations (MCP)
+
+The [Sourcegraph MCP server](/api/mcp) connects AI coding assistants directly to your Sourcegraph instance. Once connected, AI tools can search code, navigate to definitions, find references, read files, and explore commit history across all your repositories.
+
+Supported clients include:
+
+- [Amp](https://ampcode.com)
+- [Claude Code](https://claude.ai/code)
+- [Cursor](https://cursor.sh)
+- [VS Code](https://code.visualstudio.com) (GitHub Copilot agent mode)
+- [Windsurf](https://codeium.com/windsurf)
+- [Google Gemini Code Assist](https://cloud.google.com/gemini/docs/codeassist/overview)
+- [OpenCode](https://opencode.ai)
+
+<Card title="Set up MCP" icon="network-wired" href="/api/mcp">
+  Connect your AI tool to Sourcegraph in a few minutes using the MCP server setup guide.
+</Card>
+
+## APIs
+
+If you want to build a custom integration, Sourcegraph provides several APIs:
+
+<CardGroup cols={2}>
+  <Card title="API overview" icon="plug" href="/api/overview">
+    Start here. Understand which API to use for your integration and how to authenticate.
+  </Card>
+  <Card title="Streaming search API" icon="bolt" href="/api/stream-api">
+    Consume search results as a real-time event stream. Ideal for CI integrations and tooling.
+  </Card>
+  <Card title="GraphQL API" icon="diagram-project" href="/api/graphql">
+    Query Sourcegraph data for diagnostics and simple tooling.
+  </Card>
+  <Card title="MCP server" icon="robot" href="/api/mcp">
+    Connect AI agents to Sourcegraph code search via the Model Context Protocol.
+  </Card>
+</CardGroup>

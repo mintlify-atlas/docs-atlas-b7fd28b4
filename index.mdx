@@ -1,97 +1,66 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Sourcegraph Documentation"
+description: "Sourcegraph is a code intelligence platform that helps developers search, understand, and navigate large codebases with AI-powered assistance."
 ---
 
-## Setting up
+Sourcegraph is a **code intelligence platform** that deeply understands your code — no matter how large or where it's hosted. Whether you're searching across thousands of repositories, asking AI questions about your codebase, or rolling out large-scale refactors, Sourcegraph gives your team the tools to move faster with confidence.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/getting-started/quickstart">
+    Set up your Sourcegraph instance and run your first code search in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Cody AI Assistant" icon="robot" href="/cody/overview">
+    Write, fix, and understand code faster with AI-powered chat and autocomplete.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Code Search" icon="magnifying-glass" href="/code-search/overview">
+    Search all your repositories across every branch and code host instantly.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Deep Search" icon="brain" href="/deep-search">
+    Ask natural language questions and get AI-powered answers about your codebase.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Core features
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="Batch Changes" icon="layer-group" href="/batch-changes">
+    Automate large-scale code changes and migrations across all your repositories at once.
+  </Card>
+  <Card title="Code Navigation" icon="compass" href="/code-navigation">
+    Jump to definitions, find references, and explore code history across any branch or commit.
+  </Card>
+  <Card title="Code Insights" icon="chart-line" href="/code-insights">
+    Track migrations, dependency versions, and vulnerability remediation across your codebase over time.
+  </Card>
+  <Card title="API & Integrations" icon="plug" href="/api/overview">
+    Connect Sourcegraph to your tools with the GraphQL API, streaming search, and MCP server.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Get started
 
-## Need inspiration?
+<Steps>
+  <Step title="Get access to Sourcegraph">
+    Sign up for a [Sourcegraph Cloud](https://sourcegraph.com) instance or deploy Sourcegraph [self-hosted](/self-hosted/overview) in your own infrastructure.
+  </Step>
+  <Step title="Connect your code hosts">
+    Link your GitHub, GitLab, Bitbucket, or other code hosts so Sourcegraph can index your repositories. See [cloud instance setup](/getting-started/cloud-instance) for details.
+  </Step>
+  <Step title="Search your code">
+    Run your first search query using [Code Search](/code-search/overview). Use regex, boolean filters, and structural search to find exactly what you need.
+  </Step>
+  <Step title="Try Cody AI">
+    Install [Cody for VS Code](/cody/clients) or [JetBrains](/cody/clients) and start getting AI assistance directly in your editor.
+  </Step>
+</Steps>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Deployment options
+
+<CardGroup cols={2}>
+  <Card title="Sourcegraph Cloud" icon="cloud" href="/getting-started/cloud-instance">
+    A fully managed, single-tenant instance hosted by Sourcegraph. Get started in minutes with a 30-day free trial.
+  </Card>
+  <Card title="Self-Hosted" icon="server" href="/self-hosted/overview">
+    Deploy Sourcegraph in your own infrastructure for complete control over your data and configuration.
+  </Card>
+</CardGroup>

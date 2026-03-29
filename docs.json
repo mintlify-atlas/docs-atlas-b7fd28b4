@@ -1,122 +1,96 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Sourcegraph",
+  "theme": "luma",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#e54e43",
+    "light": "#61201d",
+    "dark": "#040404"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/012dd231-ea12-42f0-a94f-24ce697ca0b0.jpg",
+  "logo": {
+    "light": "https://media.brand.dev/b17d74fa-fe50-42f4-a3e7-5347c9d49181.svg",
+    "dark": "https://media.brand.dev/b17d74fa-fe50-42f4-a3e7-5347c9d49181.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/sourcegraph/docs"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/sourcegraph/docs",
+      "x": "https://twitter.com/sourcegraph"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "getting-started/quickstart",
+              "getting-started/tour",
+              "getting-started/cloud-instance"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Cody AI Assistant",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "cody/overview",
+              "cody/quickstart",
+              "cody/capabilities",
+              "cody/clients"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Code Search",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "code-search/overview",
+              "code-search/queries",
+              "code-search/features"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Platform Features",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "deep-search",
+              "batch-changes",
+              "code-navigation",
+              "code-insights"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Admin & API",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Administration",
             "pages": [
-              "api-reference/introduction"
+              "admin/overview",
+              "admin/auth",
+              "admin/config",
+              "self-hosted/overview",
+              "self-hosted/deployment"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Integrations & API",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api/overview",
+              "api/graphql",
+              "api/stream-api",
+              "api/mcp",
+              "integration/overview"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

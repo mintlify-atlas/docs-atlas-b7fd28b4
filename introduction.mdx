@@ -1,0 +1,174 @@
+---
+title: 'Introduction to Sourcegraph'
+description: "Sourcegraph is a code intelligence platform that deeply understands your code, no matter how large or where it's hosted, to power modern developer experiences."
+---
+
+Sourcegraph is a code intelligence platform used by engineering teams at companies ranging from a few hundred developers to more than 40,000. It indexes all of your repositories across every code host, giving developers and engineering leaders a complete, up-to-date understanding of their codebase.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/getting-started/quickstart">
+    Get up and running with Sourcegraph Cloud or a self-hosted instance in minutes.
+  </Card>
+  <Card title="Take the tour" icon="map" href="/getting-started/tour">
+    See how Sourcegraph helps with real-world developer tasks like code review, debugging, and exploration.
+  </Card>
+  <Card title="Code Search" icon="magnifying-glass" href="/code-search/overview">
+    Fast, cross-repository search with regex, structural, and diff search across all your code hosts.
+  </Card>
+  <Card title="Cody AI" icon="robot" href="/cody/overview">
+    AI code assistant that reads, writes, and understands your entire codebase.
+  </Card>
+</CardGroup>
+
+## Key features
+
+### Code Search
+
+Sourcegraph code search is fast, works across all your repositories at any commit, and has minimal indexing delay. Search across every branch and every code host simultaneously using powerful query syntax.
+
+Key capabilities include:
+
+- **Regex and structural search** — match patterns, code blocks, and nested expressions using [Comby syntax](/code-search/queries)
+- **Commit diff and message search** — find changes to particular functions, classes, or areas of the codebase over time
+- **Multi-line search** — search queries that cross multiple lines, not just line-oriented patterns
+- **Search contexts** — scope searches to a curated set of repositories and revisions
+- **Symbol search** — filter results to functions, variables, and other symbols across 75+ languages
+
+<Card title="Explore Code Search" icon="code" href="/code-search/overview">
+  Learn about all Code Search features and query syntax.
+</Card>
+
+### Cody AI
+
+Cody is Sourcegraph's AI coding assistant. Unlike general-purpose AI tools, Cody has full context over your entire codebase—not just the files open in your editor—making its answers more accurate and grounded.
+
+- **Chat** — ask questions about your codebase and get sourced, detailed answers
+- **Autocomplete** — context-aware inline code completions as you type
+- **Commands** — built-in actions for explaining code, generating tests, fixing bugs, and more
+- **Multiple clients** — available in VS Code, JetBrains IDEs, and the Sourcegraph web UI
+
+<Card title="Get started with Cody" icon="wand-magic-sparkles" href="/cody/quickstart">
+  Set up Cody and run your first AI-assisted code interaction.
+</Card>
+
+### Deep Search
+
+Deep Search is an agentic code search tool that understands natural language questions about your codebase. Unlike traditional search, Deep Search uses AI to intelligently explore your code, following leads and synthesizing information to provide comprehensive, conversational answers.
+
+- **Ask questions in natural language** and get detailed, sourced answers about architecture, implementations, and code patterns
+- **Use @-mentions** to scope searches to specific repositories, files, directories, or symbols
+- **Follow up with additional questions** to drill deeper into specific aspects of your codebase
+- **View all sources** — see exactly which searches were performed and which files were analyzed
+
+<Note>
+  Deep Search is available on Enterprise Starter and Enterprise plans.
+</Note>
+
+<Card title="Learn about Deep Search" icon="brain" href="/deep-search">
+  Explore how Deep Search agents explore your codebase to answer complex questions.
+</Card>
+
+### Code Navigation
+
+Sourcegraph gives your development team cross-repository, IDE-like features directly in the browser—no local checkout required:
+
+- **Go to definition** — jump to where a symbol is defined, even across repositories
+- **Find references** — enumerate all call sites and usages across your entire codebase
+- **Hover tooltips** — inline documentation and type information
+- **Symbol search** — navigate directly to functions, types, and variables by name
+- **Find implementations** — navigate from interface definitions to all implementing types
+
+Sourcegraph offers both search-based code navigation (available for 40+ languages with no setup) and **precise code navigation** using SCIP/LSIF data, which delivers compiler-accurate results with no false positives across 11 languages including Go, TypeScript, Java, Rust, and Python.
+
+<Card title="Code Navigation docs" icon="arrow-pointer" href="/code-navigation">
+  Set up precise code navigation and explore all navigation features.
+</Card>
+
+### Batch Changes
+
+Automate large-scale code changes across many repositories and code hosts. Batch Changes lets you write a specification for what to change, preview the results, and create pull requests on all affected repositories simultaneously.
+
+Common use cases:
+
+- Update API callsites after a library upgrade
+- Patch critical security vulnerabilities across all repos
+- Rename symbols or update configuration files at scale
+- Track migration progress until all PRs are merged
+
+<Card title="Batch Changes docs" icon="layer-group" href="/batch-changes">
+  Learn how to create, preview, and manage large-scale code changes.
+</Card>
+
+### Code Insights
+
+Reveal high-level information about your codebase at its current state and over time. Code Insights turns any Sourcegraph search query into a visualization you can track on customizable dashboards.
+
+Use Code Insights to track:
+
+- Migration progress (e.g., framework or library upgrades)
+- Version adoption across all repositories
+- Vulnerability remediation status
+- Codebase size trends and code smell patterns
+- Ownership and component deprecation
+
+<Card title="Code Insights docs" icon="chart-line" href="/code-insights">
+  Build dashboards to measure and act on engineering goals.
+</Card>
+
+## Deployment options
+
+Sourcegraph is available in two deployment models:
+
+<CardGroup cols={2}>
+  <Card title="Sourcegraph Cloud" icon="cloud" href="/getting-started/cloud-instance">
+    A single-tenant, fully managed instance hosted and operated by Sourcegraph. No infrastructure to manage.
+  </Card>
+  <Card title="Self-hosted" icon="server" href="/self-hosted/overview">
+    Deploy Sourcegraph on your own infrastructure using Docker Compose or Kubernetes. Full control over your environment.
+  </Card>
+</CardGroup>
+
+<Tip>
+  For most enterprise teams, Sourcegraph Cloud is the fastest way to get started. Sourcegraph manages upgrades, scaling, and availability on your behalf.
+</Tip>
+
+## Who uses Sourcegraph?
+
+Sourcegraph is a good fit for your team if:
+
+- You have a large number of repositories or a large, complex monorepo
+- You host code across multiple code hosts (GitHub, GitLab, Bitbucket, Perforce, or others)
+- You rely heavily on "go to definition" and "find references" in your editor and want that capability at the codebase level
+- You need to make coordinated changes across many repositories
+- You want visibility into codebase-level trends over time
+
+<Info>
+  Facebook and Google built in-house code intelligence tools comparable to Sourcegraph. A published Google research paper found that 98% of developers surveyed considered their internal tool critical, using it an average of 5.3 sessions per day. Sourcegraph provides those same capabilities to every engineering team.
+</Info>
+
+## Integrations
+
+Sourcegraph integrates with your existing tools:
+
+- **Code hosts** — GitHub, GitLab, Bitbucket Cloud, Bitbucket Server/Data Center, Perforce, and other Git hosts
+- **Editors** — VS Code, JetBrains IDEs, Gitpod
+- **Browsers** — Chrome, Firefox, and Safari extensions add code navigation directly on GitHub, GitLab, and Bitbucket
+- **MCP Server** — connect AI tools and IDEs to Sourcegraph's code intelligence via the Model Context Protocol
+
+<Card title="Integration overview" icon="plug" href="/integration/overview">
+  Browse all available integrations and how to configure them.
+</Card>
+
+## APIs
+
+<CardGroup cols={3}>
+  <Card title="GraphQL API" icon="diagram-project" href="/api/graphql">
+    Access all data stored and computed by Sourcegraph.
+  </Card>
+  <Card title="Stream API" icon="stream" href="/api/stream-api">
+    Consume search results as a real-time event stream.
+  </Card>
+  <Card title="MCP Server" icon="network-wired" href="/api/mcp">
+    Connect AI tools and IDEs via the Model Context Protocol.
+  </Card>
+</CardGroup>
